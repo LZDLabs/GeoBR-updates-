@@ -1,0 +1,1 @@
+1.17.11: teste do atualizador automatico (aviso de atualizacao concluida ao abrir o jogo). Objetos novos na camada Z certa, laco quadrado no estudio, caminho da Dash Orb azul criado pela propria orb, 6x e 0.25x no Start Pos e na linha do editor.
