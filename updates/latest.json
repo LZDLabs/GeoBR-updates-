@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "notes": "1.17.0: collab profissional. Fim do portal amarelo que se multiplicava (e botao para apagar os que sobraram), aviso discreto do chat, painel Sala (limpar, desfazer, recarregar, trancar, novo codigo, voltar ao save) e acoes nos membros (reverter, expulsar, banir, silenciar, so ver).",
+  "packages": [
+    {
+      "id": "geobr.geobrmod",
+      "name": "GeoBR",
+      "version": "1.17.0",
+      "files": {
+        "android64": {
+          "url": "https://raw.githubusercontent.com/LZDLabs/GeoBR-updates-/main/updates/geobr.geobrmod.geode",
+          "sha256": "41e9a7eb76a58925eb979449ec4b38409b3cbfdae51c6818dd1a5599ef8fe493"
+        },
+        "win": {
+          "url": "https://raw.githubusercontent.com/LZDLabs/GeoBR-updates-/main/updates/geobr.geobrmod.geode",
+          "sha256": "41e9a7eb76a58925eb979449ec4b38409b3cbfdae51c6818dd1a5599ef8fe493"
+        }
+      }
+    },
+    {
+      "id": "geobr.gdps",
+      "name": "GeoBR GDPS",
+      "version": "1.0.3",
+      "files": {
+        "android64": {
+          "url": "https://raw.githubusercontent.com/LZDLabs/GeoBR-updates-/main/updates/geobr.gdps.geode",
+          "sha256": "ccacd39f9c8a627b7b278b4f780f624411a514f3bcbbd5f49e4438423487b2d5"
+        },
+        "win": {
+          "url": "https://raw.githubusercontent.com/LZDLabs/GeoBR-updates-/main/updates/geobr.gdps.geode",
+          "sha256": "ccacd39f9c8a627b7b278b4f780f624411a514f3bcbbd5f49e4438423487b2d5"
+        }
+      }
+    }
+  ]
+}

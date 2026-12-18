@@ -1,0 +1,66 @@
+# Atualizacao automatica do GeoBR.
+# Basta subir o .geode novo em updates/gd2209/ (GD 2.2091) ou em updates/
+# (GD 2.2081), e, se quiser, o texto da atualizacao em notas.txt na mesma pasta. Este workflow le a versao de
+# dentro do .geode, calcula o SHA-256 e atualiza updates/gd2209/latest.json;
+# os jogadores recebem a atualizacao na proxima vez que abrirem o jogo.
+# A versao no mod.json precisa ser MAIOR que a anterior, senao ninguem atualiza.
+#
+# D-Link (opcional): com os secrets SUPABASE_URL e SUPABASE_SERVICE_KEY
+# (Settings > Secrets and variables > Actions), o .geode tambem vai para o
+# Supabase em geobr-downloads/gd2209/.
+name: Atualizar latest.json
+
+on:
+  push:
+    branches: [main]
+    paths: ['updates/gd2209/*.geode', 'updates/gd2209/notas.txt', 'updates/*.geode', 'updates/notas.txt']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: latest-json
+  cancel-in-progress: false
+
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Atualizar latest.json
+        run: |
+          python3 tools/atualizar_latest.py updates/gd2209
+          python3 tools/atualizar_latest.py updates
+
+      - name: Salvar no repositorio
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- updates/gd2209/latest.json updates/latest.json; then
+            echo "latest.json ja estava certo."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add updates/gd2209/latest.json updates/latest.json
+          git commit -m "latest.json atualizado automaticamente"
+          git push
+
+      - name: D-Link no Supabase (opcional)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SUPABASE_URL}" ] || [ -z "${SUPABASE_KEY}" ]; then
+            echo "Sem SUPABASE_URL / SUPABASE_SERVICE_KEY: D-Link nao atualizado."
+            exit 0
+          fi
+          for f in updates/gd2209/*.geode; do
+            name=$(basename "$f")
+            curl -sSf -X POST "${SUPABASE_URL}/storage/v1/object/geobr-downloads/gd2209/${name}" \
+              -H "Authorization: Bearer ${SUPABASE_KEY}" -H "x-upsert: true" \
+              -H "Content-Type: application/octet-stream" --data-binary "@${f}" > /dev/null
+            echo "D-Link atualizado: ${name}"
+          done
