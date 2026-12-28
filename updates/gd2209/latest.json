@@ -9,11 +9,11 @@
       "files": {
         "android64": {
           "url": "https://raw.githubusercontent.com/LZDLabs/GeoBR-updates-/main/updates/gd2209/geobr.geobrmod.geode",
-          "sha256": "e82fc58c7bee3966eeeb40802ce70c5f055fa2841b44283c85efba820d9a0680"
+          "sha256": "41516381a47bf05f7492d18873d914487eea4b1783c9f15f697d73e8af5f3de1"
         },
         "win": {
           "url": "https://raw.githubusercontent.com/LZDLabs/GeoBR-updates-/main/updates/gd2209/geobr.geobrmod.geode",
-          "sha256": "e82fc58c7bee3966eeeb40802ce70c5f055fa2841b44283c85efba820d9a0680"
+          "sha256": "41516381a47bf05f7492d18873d914487eea4b1783c9f15f697d73e8af5f3de1"
         }
       }
     },
