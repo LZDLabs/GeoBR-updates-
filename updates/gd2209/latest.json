@@ -1,19 +1,19 @@
 {
   "format": 1,
-  "notes": "1.17.11: teste do atualizador automatico (aviso de atualizacao concluida ao abrir o jogo). Objetos novos na camada Z certa, laco quadrado no estudio, caminho da Dash Orb azul criado pela propria orb, 6x e 0.25x no Start Pos e na linha do editor.",
+  "notes": "1.17.13: Modo Historia com os capitulos 1 e 2 (o 3 abre no Ano Novo), missoes secretas, relogio de eventos na praca, Meu Visual (fundo e moldura voltam ao padrao), Termos da GeoBR, musicas sem espera, God Mode novo e telas novas nas fases principais.",
   "packages": [
     {
       "id": "geobr.geobrmod",
       "name": "GeoBR",
-      "version": "1.17.11",
+      "version": "1.17.13",
       "files": {
         "android64": {
           "url": "https://raw.githubusercontent.com/LZDLabs/GeoBR-updates-/main/updates/gd2209/geobr.geobrmod.geode",
-          "sha256": "f16695d445f9c1d2d0c958fd506d860a2f6c0ad22bfd355d50145c95a7f61089"
+          "sha256": "e82fc58c7bee3966eeeb40802ce70c5f055fa2841b44283c85efba820d9a0680"
         },
         "win": {
           "url": "https://raw.githubusercontent.com/LZDLabs/GeoBR-updates-/main/updates/gd2209/geobr.geobrmod.geode",
-          "sha256": "f16695d445f9c1d2d0c958fd506d860a2f6c0ad22bfd355d50145c95a7f61089"
+          "sha256": "e82fc58c7bee3966eeeb40802ce70c5f055fa2841b44283c85efba820d9a0680"
         }
       }
     },

@@ -1,1 +1,1 @@
-1.17.11: teste do atualizador automatico (aviso de atualizacao concluida ao abrir o jogo). Objetos novos na camada Z certa, laco quadrado no estudio, caminho da Dash Orb azul criado pela propria orb, 6x e 0.25x no Start Pos e na linha do editor.
+1.17.13: Modo Historia com os capitulos 1 e 2 (o 3 abre no Ano Novo), missoes secretas, relogio de eventos na praca, Meu Visual (fundo e moldura voltam ao padrao), Termos da GeoBR, musicas sem espera, God Mode novo e telas novas nas fases principais.
